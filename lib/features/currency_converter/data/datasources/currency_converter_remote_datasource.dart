@@ -22,6 +22,18 @@ class CurrencyConverterRemoteDataSourceImpl
 
   CurrencyConverterRemoteDataSourceImpl(this.dioClient);
 
+  static String _dioErrorMessage(DioException error) {
+    final data = error.response?.data;
+    if (data is Map<String, dynamic>) {
+      final err = data['error'];
+      if (err is Map<String, dynamic>) {
+        final m = err['message'];
+        if (m is String && m.trim().isNotEmpty) return m;
+      }
+    }
+    return error.message ?? 'Network request failed';
+  }
+
   @override
   Future<ConversionRecommendationModel> getRecommendation({
     required int type,
@@ -47,9 +59,13 @@ class CurrencyConverterRemoteDataSourceImpl
         throw ServerException('Empty response from recommendations endpoint');
       }
 
-      return ConversionRecommendationModel.fromJson(data, amount);
+      try {
+        return ConversionRecommendationModel.fromJson(data, amount);
+      } on FormatException catch (e) {
+        throw ServerException(e.message);
+      }
     } on DioException catch (error) {
-      throw ServerException(error.message ?? 'Network request failed');
+      throw ServerException(_dioErrorMessage(error));
     }
   }
 }

@@ -12,8 +12,8 @@ Acá tienes todos los assets que necesitas para llevar a cabo una pequeña prueb
 - URL: https://74j6q7lg6a.execute-api.eu-west-1.amazonaws.com/stage/orderbook/public/recommendations
 - Query Params:
   - `type`: 0 -> Cambio de CRYPTO a FIAT, 1 -> Cambio de FIAT a CRYPTO
-  - `cryptoCurrencyId`: La moneda crypto (el ID está en el nombre del asset)
-  - `fiatCurrencyId`: La moneda fiat (el ID está en el nombre del asset)
+  - `cryptoCurrencyId`: ID interno de la crypto. **No es el ticker de la UI**: coincide con el **nombre del archivo** en `assets/cripto_currencies/` sin la extensión (ej. `TATUM-TRON-USDT.png` → `TATUM-TRON-USDT`).
+  - `fiatCurrencyId`: ID de la fiat. En la UI se muestran códigos tipo **VES**, **COP**, etc.; el API espera esos **códigos ISO** (mismo criterio que el nombre del `.png` en `assets/fiat_currencies/`, sin extensión).
   - `amount`: Cantidad a cambiar
   - `amountCurrencyId`: La moneda en la que está del input
 

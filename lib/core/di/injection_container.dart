@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 
+import '../theme/theme_cubit.dart';
 import '../../features/currency_converter/data/datasources/currency_converter_remote_datasource.dart';
 import '../../features/currency_converter/data/repositories/currency_converter_repository_impl.dart';
 import '../../features/currency_converter/domain/repositories/currency_converter_repository.dart';
@@ -16,6 +17,7 @@ Future<void> initDependencies() async {
 
 void _registerCore() {
   sl.registerLazySingleton<DioClient>(DioClient.new);
+  sl.registerLazySingleton<ThemeCubit>(ThemeCubit.new);
 }
 
 void _registerCurrencyConverterFeature() {

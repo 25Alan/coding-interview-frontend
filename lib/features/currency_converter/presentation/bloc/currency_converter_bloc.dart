@@ -16,6 +16,7 @@ class CurrencyConverterBloc
   CurrencyConverterBloc({required this.getConversionRecommendation})
     : super(const CurrencyConverterState.initial()) {
     on<_FetchRecommendation>(_onFetchRecommendation);
+    on<_Reset>((_, emit) => emit(const CurrencyConverterState.initial()));
   }
 
   Future<void> _onFetchRecommendation(

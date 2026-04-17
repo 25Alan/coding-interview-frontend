@@ -9,4 +9,7 @@ sealed class CurrencyConverterEvent with _$CurrencyConverterEvent {
     required double amount,
     required String amountCurrencyId,
   }) = _FetchRecommendation;
+
+  /// Vuelve a estado inicial (p. ej. al invertir par o cambiar moneda).
+  const factory CurrencyConverterEvent.reset() = _Reset;
 }
